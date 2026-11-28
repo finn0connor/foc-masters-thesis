@@ -3,7 +3,7 @@
     python -m src.data_prep            # writes master.parquet, master.csv, master_columns.csv
     python -m src.data_prep --no-csv   # skip master.csv
 
-The raw CSVs in RAW_DIR are only read, never changed. Every run builds the master
+The raw CSVs in individual_csvs/30_min are only read, never changed. Every run builds the master
 dataset from scratch:
 
   1. every CSV under RAW_DIR is read; its folder is its group
@@ -32,7 +32,7 @@ from collections import defaultdict
 import pandas as pd
 
 from config.datasets import END, FREQ, FRONT, GROUP_ORDER, LOCAL_TZ, START, settings
-from config.paths import PROCESSED_DIR, RAW_DIR
+from config.paths import PROCESSED_DIR, RAW_30MIN_DIR as RAW_DIR
 
 DATE_SUFFIX = re.compile(r"[_\- ]\d{4}-\d{2}-\d{2}$")
 BAND = re.compile(r"^(.*)price(\d+)$")
@@ -326,4 +326,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main()

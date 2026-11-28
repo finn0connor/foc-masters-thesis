@@ -5,3 +5,4 @@ plotly
 nbformat
 ipykernel
 jinja2
+scipy

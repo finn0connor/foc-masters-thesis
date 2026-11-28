@@ -67,6 +67,13 @@ DATASETS = {
     # missing values stored as zeros at source.
     "isem_niv_act_mwh": {"zero_as_missing": True},
 
+    # Settlement price and NIV straight from SEMO (bm_public). The price and NIV are
+    # identical to the two files above, so only the publication time is kept.
+    "imbalance_settlement": {
+        "drop": ["dim_id", "tick", "trade_date", "net_imbalance_volume", "imbalance_settlement_price"],
+        "rename": {"dw_creation_time": "isem_pimb_published_utc"},
+    },
+
     # ------------------------------------------------------------------- prices
     # Combined DA file: half-hourly price plus the market time unit (60 before Oct 2022).
     "isem_price_da_act_eur_mwh": {"rename": {"da_price_eur": "isem_price_da_act_eur_mwh",
@@ -127,4 +134,4 @@ def settings(name):
     for pattern, rules in DATASETS.items():
         if fnmatch(name, pattern):
             cfg.update(rules)
-    return cfg
+    return cfg

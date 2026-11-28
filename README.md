@@ -49,13 +49,19 @@ foc-masters-thesis/
 
 ```
 MAI Project\thesis-data\
-├── individual_csvs\         # raw SQL extracts, one CSV per dataset - never edit these
-│   ├── outturn\
-│   ├── forecasts\
-│   └── ...
+├── individual_csvs\         # raw SQL extracts - never edit these
+│   ├── 30_min\              # one subfolder per category - builds the master dataset
+│   │   ├── imbalance\
+│   │   ├── forecasts\
+│   │   ├── prices\
+│   │   └── ...
+│   └── 5_min\               # read by imbalance_data.py
+│       ├── imbalance_pricing.csv
+│       └── ranked_sets\
 └── processed\
     ├── master.parquet       # built by data_prep.py
-    └── master.csv
+    ├── master.csv
+    └── master_columns.csv
 ```
 
 ---

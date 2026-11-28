@@ -5,3 +5,4 @@ data/
 outputs/
 *.parquet
 notes/.obsidian/workspace*
+database/
