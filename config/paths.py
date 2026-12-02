@@ -9,6 +9,7 @@ from pathlib import Path
 #
 # 1 and 2 share the TCD OneDrive and the repo's own .venv.
 # 3 uses the ElectroRoute environment; its database pull scripts live in database/ (gitignored).
+# The dim_id and query behind each dataset are tracked in config/sources.csv.
 
 TCD_DATA = Path("OneDrive - Trinity College Dublin") / "5th Year" / "MAI Project" / "thesis-data"
 ER_DATA = Path("OneDrive - Electroroute Ireland") / "thesis-data"

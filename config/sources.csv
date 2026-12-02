@@ -1,0 +1,244 @@
+dataset,folder,dim_id,database,query,params,decision_points,status,pulled_by,note
+isem_niv_act_mwh,30_min/imbalance,,bm_public,bm_niv,,,use,database_query_automation.py,MWh per 5 minute period as published; x12 for MW
+isem_pimb_act_eur_mwh,30_min/imbalance,,bm_public,bm_pimb,,,use,database_query_automation.py,decision_points.md lists Vor dim 9658 as a possible equivalent - unchecked
+imbalance_settlement,30_min/imbalance,,bm_public,,,,use,not kept,tb_ism_rep_pd_mpub_imbalance_price_settle with trade_date and dw_creation_time; only the publication time is kept. Query not kept
+imbalance_pricing,5_min,,bm_public,,,,use,not kept,"5 minute PIMB, PMEA, market backup price, qpar (individual_csvs/5_min). Query not kept"
+ranked_set,5_min/ranked_sets,,bm_public,,,,use,not kept,"5 minute ranked sets, one file per month (individual_csvs/5_min/ranked_sets). Query not kept"
+isem_price_da_act_eur_mwh,30_min/prices,9408;18385,vor,vor_actual_all,,,use,database_query_automation.py,9408 hourly and 18385 half-hourly combined into one file with da_mtu_min; combining step not kept
+isem_price_ida1_act_eur_mwh,30_min/prices,9500,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_price_ida2_act_eur_mwh,30_min/prices,9502,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_price_ida3_act_eur_mwh,30_min/prices,9504,vor,vor_actual_all,,,use,database_query_automation.py,
+gb_price_da_epex_act_gbp_mwh,30_min/prices,258,vor,vor_actual_all,,,use,database_query_automation.py,hourly
+gb_price_da_n2ex_act_gbp_mwh,30_min/prices,3143,vor,vor_actual_all,,,use,database_query_automation.py,hourly
+gb_price_da_epex_hh_act_gbp_mwh,30_min/prices,4037,vor,vor_actual_all,,,use,database_query_automation.py,half-hourly EPEX; one missing day
+fr_price_da_act_eur_mwh,30_min/prices,261,vor,vor_actual_all,,,not_used,,never pulled
+gb_gas_nbp_da_act_p_therm,30_min/prices,4693,vor,vor_actual_all,,,use,database_query_automation.py,
+gb_gas_nbp_wa_act_p_therm,30_min/prices,7442,vor,vor_actual_all,,,use,database_query_automation.py,one 14-day gap in June 2022
+fx_gbp_eur_act_rate,30_min/prices,,bm_public,bm_fx,,,use,database_query_automation.py,
+isem_wind_act_mw,30_min/generation and demand,9169,vor,vor_actual_latest,,,use,not kept,"15 min. Extract has one version per period, so either actuals query gives the same rows"
+isem_demand_act_mw,30_min/generation and demand,9168,vor,vor_actual_latest,,,use,not kept,"15 min. Extract has one version per period, so either actuals query gives the same rows"
+isem_solar_act_mw,30_min/generation and demand,18372,vor,vor_actual_latest,,,use,not kept,"15 min, from 20 May 2025. Extract has one version per period, so either actuals query gives the same rows"
+isem_snsp_act_pct,30_min/generation and demand,13997,vor,vor_actual_latest,,,use,not kept,"both clock-change days missing. Extract has one version per period, so either actuals query gives the same rows"
+isem_wind_dispatchdown_act_mw,30_min/generation and demand,9673,vor,vor_actual_latest,,,use,not kept,"1,863 missing periods, mostly Feb-Mar 2022. Extract has one version per period, so either actuals query gives the same rows"
+roi_solar_act_mw,30_min/generation and demand,18373,vor,vor_actual_latest,,,not_used,dim_id_act_extractor.py,"starts the same day as 18372, so no longer history"
+ni_solar_act_mw,30_min/generation and demand,18374,vor,vor_actual_latest,,,not_used,dim_id_act_extractor.py,"starts the same day as 18372, so no longer history"
+isem_cap_agu_act_mw,30_min/capacity,14127,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+isem_cap_bess_act_mw,30_min/capacity,14128,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+isem_cap_biomass_act_mw,30_min/capacity,14129,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+isem_cap_ccgt_act_mw,30_min/capacity,14135,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,first pull with vor_actual_all had a repeated week (1-7 Jun 2022)
+isem_cap_chp_act_mw,30_min/capacity,14136,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+isem_cap_coal_act_mw,30_min/capacity,14133,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+isem_cap_distillate_act_mw,30_min/capacity,14134,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+isem_cap_dsu_act_mw,30_min/capacity,14126,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+isem_cap_hydro_act_mw,30_min/capacity,14131,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+isem_cap_lignite_act_mw,30_min/capacity,14138,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+isem_cap_ocgt_act_mw,30_min/capacity,14137,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+isem_cap_oil_act_mw,30_min/capacity,14139,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+isem_cap_pumped_act_mw,30_min/capacity,14132,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+isem_cap_waste_act_mw,30_min/capacity,14130,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+isem_cap_gas_act_mw,30_min/capacity,14140,vor,vor_actual_latest,,,rejected,dim_id_act_extractor.py,returned no data; CCGT + OCGT + CHP cover it
+isem_ewic_flow_act_mw,30_min/interconnectors,4871,vor,vor_actual_all,,,use,database_query_automation.py,long runs of zero are real outages
+isem_moyle_flow_act_mw,30_min/interconnectors,4872,vor,vor_actual_all,,,use,database_query_automation.py,long runs of zero are real outages
+isem_greenlink_flow_act_mw,30_min/interconnectors,18349,vor,vor_actual_all,,,use,database_query_automation.py,from 18 Apr 2025
+roi_mcv_da_net_act_mw,30_min/mcv_net,9580,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,hourly until 30 Sep 2025
+ni_mcv_da_net_act_mw,30_min/mcv_net,9581,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,hourly until 30 Sep 2025
+roi_mcv_ida1_net_act_mw,30_min/mcv_net,9582,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+ni_mcv_ida1_net_act_mw,30_min/mcv_net,9583,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+roi_mcv_ida2_net_act_mw,30_min/mcv_net,9584,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+ni_mcv_ida2_net_act_mw,30_min/mcv_net,9585,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+roi_mcv_ida3_net_act_mw,30_min/mcv_net,9586,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+ni_mcv_ida3_net_act_mw,30_min/mcv_net,9587,vor,vor_actual_latest,,,use,dim_id_act_extractor.py,
+isem_mcv_da_hydro_act_mw,30_min/mcv_by_unit/mcv_da,13159,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_da_turlough_hill_act_mw,30_min/mcv_by_unit/mcv_da,13160,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_da_solar_act_mw,30_min/mcv_by_unit/mcv_da,13161,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_da_wind_act_mw,30_min/mcv_by_unit/mcv_da,13162,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_da_agu_act_mw,30_min/mcv_by_unit/mcv_da,13163,vor,vor_actual_all,,,use,not kept,
+isem_mcv_da_biomass_act_mw,30_min/mcv_by_unit/mcv_da,13164,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_da_dsu_act_mw,30_min/mcv_by_unit/mcv_da,13165,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_da_waste_act_mw,30_min/mcv_by_unit/mcv_da,13166,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_da_supplier_act_mw,30_min/mcv_by_unit/mcv_da,13167,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_da_au_act_mw,30_min/mcv_by_unit/mcv_da,13168,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_da_coal_act_mw,30_min/mcv_by_unit/mcv_da,13169,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_da_distillate_act_mw,30_min/mcv_by_unit/mcv_da,13170,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_da_ccgt_act_mw,30_min/mcv_by_unit/mcv_da,13171,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_da_chp_act_mw,30_min/mcv_by_unit/mcv_da,13172,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_da_ocgt_act_mw,30_min/mcv_by_unit/mcv_da,13173,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_da_lignite_act_mw,30_min/mcv_by_unit/mcv_da,13174,vor,vor_actual_all,,,use,not kept,"volumes 2022-23, then zero"
+isem_mcv_da_oil_act_mw,30_min/mcv_by_unit/mcv_da,13175,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_da_interconnector_act_mw,30_min/mcv_by_unit/mcv_da,13330,vor,vor_actual_all,,,use,not kept,99.7% zero
+isem_mcv_da_bess_act_mw,30_min/mcv_by_unit/mcv_da,13539,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_agu_act_mw,30_min/mcv_by_unit/mcv_ida1,13369,vor,vor_actual_all,,,use,not kept,all zero; only DA has volumes
+isem_mcv_ida1_au_act_mw,30_min/mcv_by_unit/mcv_ida1,13370,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_biomass_act_mw,30_min/mcv_by_unit/mcv_ida1,13371,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_dsu_act_mw,30_min/mcv_by_unit/mcv_ida1,13372,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_waste_act_mw,30_min/mcv_by_unit/mcv_ida1,13373,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_supplier_act_mw,30_min/mcv_by_unit/mcv_ida1,13374,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_hydro_act_mw,30_min/mcv_by_unit/mcv_ida1,13375,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_turlough_hill_act_mw,30_min/mcv_by_unit/mcv_ida1,13376,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_solar_act_mw,30_min/mcv_by_unit/mcv_ida1,13377,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_wind_act_mw,30_min/mcv_by_unit/mcv_ida1,13378,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_coal_act_mw,30_min/mcv_by_unit/mcv_ida1,13379,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_distillate_act_mw,30_min/mcv_by_unit/mcv_ida1,13380,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_ccgt_act_mw,30_min/mcv_by_unit/mcv_ida1,13381,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_chp_act_mw,30_min/mcv_by_unit/mcv_ida1,13382,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_ocgt_act_mw,30_min/mcv_by_unit/mcv_ida1,13383,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_lignite_act_mw,30_min/mcv_by_unit/mcv_ida1,13384,vor,vor_actual_all,,,use,not kept,"volumes 2022-23, then zero"
+isem_mcv_ida1_oil_act_mw,30_min/mcv_by_unit/mcv_ida1,13385,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_interconnector_act_mw,30_min/mcv_by_unit/mcv_ida1,13386,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida1_bess_act_mw,30_min/mcv_by_unit/mcv_ida1,13540,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_agu_act_mw,30_min/mcv_by_unit/mcv_ida2,13387,vor,vor_actual_all,,,use,not kept,all zero; only DA has volumes
+isem_mcv_ida2_au_act_mw,30_min/mcv_by_unit/mcv_ida2,13388,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_biomass_act_mw,30_min/mcv_by_unit/mcv_ida2,13389,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_dsu_act_mw,30_min/mcv_by_unit/mcv_ida2,13390,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_waste_act_mw,30_min/mcv_by_unit/mcv_ida2,13391,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_supplier_act_mw,30_min/mcv_by_unit/mcv_ida2,13392,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_hydro_act_mw,30_min/mcv_by_unit/mcv_ida2,13393,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_turlough_hill_act_mw,30_min/mcv_by_unit/mcv_ida2,13394,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_solar_act_mw,30_min/mcv_by_unit/mcv_ida2,13395,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_wind_act_mw,30_min/mcv_by_unit/mcv_ida2,13396,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_coal_act_mw,30_min/mcv_by_unit/mcv_ida2,13397,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_distillate_act_mw,30_min/mcv_by_unit/mcv_ida2,13398,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_ccgt_act_mw,30_min/mcv_by_unit/mcv_ida2,13399,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_chp_act_mw,30_min/mcv_by_unit/mcv_ida2,13400,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_ocgt_act_mw,30_min/mcv_by_unit/mcv_ida2,13401,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_lignite_act_mw,30_min/mcv_by_unit/mcv_ida2,13402,vor,vor_actual_all,,,use,not kept,"volumes 2022-23, then zero"
+isem_mcv_ida2_oil_act_mw,30_min/mcv_by_unit/mcv_ida2,13403,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_interconnector_act_mw,30_min/mcv_by_unit/mcv_ida2,13404,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida2_bess_act_mw,30_min/mcv_by_unit/mcv_ida2,13541,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_agu_act_mw,30_min/mcv_by_unit/mcv_ida3,13405,vor,vor_actual_all,,,use,not kept,all zero; only DA has volumes
+isem_mcv_ida3_au_act_mw,30_min/mcv_by_unit/mcv_ida3,13406,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_biomass_act_mw,30_min/mcv_by_unit/mcv_ida3,13407,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_dsu_act_mw,30_min/mcv_by_unit/mcv_ida3,13408,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_waste_act_mw,30_min/mcv_by_unit/mcv_ida3,13409,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_supplier_act_mw,30_min/mcv_by_unit/mcv_ida3,13410,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_hydro_act_mw,30_min/mcv_by_unit/mcv_ida3,13411,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_turlough_hill_act_mw,30_min/mcv_by_unit/mcv_ida3,13412,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_solar_act_mw,30_min/mcv_by_unit/mcv_ida3,13413,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_wind_act_mw,30_min/mcv_by_unit/mcv_ida3,13414,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_coal_act_mw,30_min/mcv_by_unit/mcv_ida3,13415,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_distillate_act_mw,30_min/mcv_by_unit/mcv_ida3,13416,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_ccgt_act_mw,30_min/mcv_by_unit/mcv_ida3,13417,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_chp_act_mw,30_min/mcv_by_unit/mcv_ida3,13418,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_ocgt_act_mw,30_min/mcv_by_unit/mcv_ida3,13419,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_lignite_act_mw,30_min/mcv_by_unit/mcv_ida3,13420,vor,vor_actual_all,,,use,not kept,"volumes 2022-23, then zero"
+isem_mcv_ida3_oil_act_mw,30_min/mcv_by_unit/mcv_ida3,13421,vor,vor_actual_all,,,use,database_query_automation.py,
+isem_mcv_ida3_interconnector_act_mw,30_min/mcv_by_unit/mcv_ida3,13422,vor,vor_actual_all,,,use,not kept,99.9% zero
+isem_mcv_ida3_bess_act_mw,30_min/mcv_by_unit/mcv_ida3,13542,vor,vor_actual_all,,,use,database_query_automation.py,
+ie_turloughhill_cod,30_min/commercial_offer_data,,bm_public,bm_cod,resource_name=GU_400360,,use,database_query_automation.py,stray second curves at some trading-day boundaries
+ie_ep_kilrootgt6_cod,30_min/commercial_offer_data,,bm_public,bm_cod,resource_name=GU_504110,,use,database_query_automation.py,
+ie_ep_kilrootgt7_cod,30_min/commercial_offer_data,,bm_public,bm_cod,resource_name=GU_504120,,use,database_query_automation.py,
+ie_aughinish_dsu_cod,30_min/commercial_offer_data,,bm_public,bm_cod,resource_name=GU_400360,,not_used,,"script used GU_400360, the same code as Turlough Hill - check the resource name before pulling"
+ie_ep_kilroot_cod,30_min/commercial_offer_data,,bm_public,bm_cod,resource_name=GU_500824,,not_used,,never pulled
+ie_ep_ballylumford_cod,30_min/commercial_offer_data,,bm_public,bm_cod,resource_name=GU_500284,,not_used,,never pulled
+isem_registered_units,reference,,bm_public,bm_registered_units,,,not_used,database_query_automation.py,snapshot in masters-thesis/data/reference
+isem_plant_outages,reference,,vor,vor_plant_outages,,,not_used,database_query_automation.py,snapshot in masters-thesis/data/reference
+isem_unit_availability,reference,,,,,,not_used,database_query_automation.py,built from the two tables above by build_unit_availability(); needs plant_to_gu.csv
+isem_wind_eirgrid_fc_{dp}_mw,30_min/forecasts/fc_{dp},9171,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,
+isem_solar_eirgrid_fc_{dp}_mw,30_min/forecasts/fc_{dp},18375,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,from 21 May 2025
+isem_demand_eirgrid_fc_{dp}_mw,30_min/forecasts/fc_{dp},9170,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,"only reaches ~30 h ahead, so misses part of day D at the DA cutoff"
+isem_wind_meteologica_p10_fc_{dp}_mw,30_min/forecasts/fc_{dp},4012,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,
+isem_wind_meteologica_p50_fc_{dp}_mw,30_min/forecasts/fc_{dp},4014,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,
+isem_wind_meteologica_p90_fc_{dp}_mw,30_min/forecasts/fc_{dp},4013,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,
+isem_demand_meteologica_p50_fc_{dp}_mw,30_min/forecasts/fc_{dp},4004,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,
+isem_cap_ccgt_fc_{dp}_mw,30_min/forecasts/fc_{dp},14073,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,"ElectroRoute, issued daily 11:00 Irish time"
+isem_cap_ocgt_fc_{dp}_mw,30_min/forecasts/fc_{dp},14074,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,ElectroRoute
+isem_cap_chp_fc_{dp}_mw,30_min/forecasts/fc_{dp},14085,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,ElectroRoute
+isem_cap_coal_fc_{dp}_mw,30_min/forecasts/fc_{dp},14079,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,ElectroRoute
+isem_cap_distillate_fc_{dp}_mw,30_min/forecasts/fc_{dp},14076,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,ElectroRoute
+isem_cap_pumped_fc_{dp}_mw,30_min/forecasts/fc_{dp},14082,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,ElectroRoute
+isem_cap_dsu_fc_{dp}_mw,30_min/forecasts/fc_{dp},14087,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,ElectroRoute
+isem_ewic_import_avail_fc_{dp}_mw,30_min/forecasts/fc_{dp},14083,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,still 500 MW during the Apr 2025 outage
+isem_ewic_export_avail_fc_{dp}_mw,30_min/forecasts/fc_{dp},14084,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,still 500 MW during the Apr 2025 outage
+isem_moyle_import_avail_fc_{dp}_mw,30_min/forecasts/fc_{dp},14088,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,
+isem_moyle_export_avail_fc_{dp}_mw,30_min/forecasts/fc_{dp},14089,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,
+isem_greenlink_import_avail_fc_{dp}_mw,30_min/forecasts/fc_{dp},18344,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,from Apr 2025
+isem_greenlink_export_avail_fc_{dp}_mw,30_min/forecasts/fc_{dp},18346,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,use,dim_id_fcast_extractor.py,from Apr 2025
+roi_demand_eirgrid_fc_{dp}_mw,30_min/forecasts/fc_{dp},531,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_demand_meteologica_p10_fc_{dp}_mw,30_min/forecasts/fc_{dp},4003,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_demand_meteologica_p90_fc_{dp}_mw,30_min/forecasts/fc_{dp},4005,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_demand_meteologica_ecmwfens_fc_{dp}_mw,30_min/forecasts/fc_{dp},9348,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_demand_meteologica_normal_fc_{dp}_mw,30_min/forecasts/fc_{dp},9349,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_wind_meteologica_arpege_fc_{dp}_mw,30_min/forecasts/fc_{dp},9350,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_wind_meteologica_ecmwfens_fc_{dp}_mw,30_min/forecasts/fc_{dp},9351,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_wind_meteologica_hres_fc_{dp}_mw,30_min/forecasts/fc_{dp},9352,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_wind_meteologica_gfs_fc_{dp}_mw,30_min/forecasts/fc_{dp},9354,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_wind_meteologica_normal_fc_{dp}_mw,30_min/forecasts/fc_{dp},13954,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_windnc_meteologica_p10_fc_{dp}_mw,30_min/forecasts/fc_{dp},16194,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_windnc_meteologica_p50_fc_{dp}_mw,30_min/forecasts/fc_{dp},16196,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_windnc_meteologica_p90_fc_{dp}_mw,30_min/forecasts/fc_{dp},16195,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_windnc_meteologica_arpege_fc_{dp}_mw,30_min/forecasts/fc_{dp},16197,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_windnc_meteologica_ecmwfens_fc_{dp}_mw,30_min/forecasts/fc_{dp},16198,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_windnc_meteologica_hres_fc_{dp}_mw,30_min/forecasts/fc_{dp},16199,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_windnc_meteologica_gfs_fc_{dp}_mw,30_min/forecasts/fc_{dp},16200,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_solar_meteologica_p10_fc_{dp}_mw,30_min/forecasts/fc_{dp},17566,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_solar_meteologica_p50_fc_{dp}_mw,30_min/forecasts/fc_{dp},17567,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_solar_meteologica_p90_fc_{dp}_mw,30_min/forecasts/fc_{dp},17568,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_solar_meteologica_arpege_fc_{dp}_mw,30_min/forecasts/fc_{dp},17572,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_solar_meteologica_hres_fc_{dp}_mw,30_min/forecasts/fc_{dp},17571,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_solar_meteologica_ecmwfens_fc_{dp}_mw,30_min/forecasts/fc_{dp},17570,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_solar_meteologica_gfs_fc_{dp}_mw,30_min/forecasts/fc_{dp},17569,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+isem_solar_meteologica_normal_fc_{dp}_mw,30_min/forecasts/fc_{dp},18330,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,,never pulled
+isem_cap_gas_fc_{dp}_mw,30_min/forecasts/fc_{dp},14080,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,,never pulled
+isem_cap_hydro_fc_{dp}_mw,30_min/forecasts/fc_{dp},14075,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,,never pulled
+isem_cap_waste_fc_{dp}_mw,30_min/forecasts/fc_{dp},14077,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,,never pulled
+isem_cap_lignite_fc_{dp}_mw,30_min/forecasts/fc_{dp},14078,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,,never pulled
+isem_cap_oil_fc_{dp}_mw,30_min/forecasts/fc_{dp},14081,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,,never pulled
+isem_cap_biomass_fc_{dp}_mw,30_min/forecasts/fc_{dp},14086,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,,never pulled
+isem_cap_agu_fc_{dp}_mw,30_min/forecasts/fc_{dp},14090,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,,never pulled
+gb_wind_meteologica_p10_fc_{dp}_mw,30_min/forecasts/fc_{dp},4006,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_meteologica_p50_fc_{dp}_mw,30_min/forecasts/fc_{dp},4008,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_meteologica_p90_fc_{dp}_mw,30_min/forecasts/fc_{dp},4007,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_meteologica_arpege_fc_{dp}_mw,30_min/forecasts/fc_{dp},4484,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_meteologica_hres_fc_{dp}_mw,30_min/forecasts/fc_{dp},4485,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_meteologica_ecmwfens_fc_{dp}_mw,30_min/forecasts/fc_{dp},9360,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_meteologica_gfs_fc_{dp}_mw,30_min/forecasts/fc_{dp},9362,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_meteologica_normal_fc_{dp}_mw,30_min/forecasts/fc_{dp},9363,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_meteologica_p10_embedded_fc_{dp}_mw,30_min/forecasts/fc_{dp},4489,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_meteologica_p50_embedded_fc_{dp}_mw,30_min/forecasts/fc_{dp},4490,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_meteologica_p90_embedded_fc_{dp}_mw,30_min/forecasts/fc_{dp},4491,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_meteologica_ecmwfens_embedded_fc_{dp}_mw,30_min/forecasts/fc_{dp},9364,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_meteologica_hres_embedded_fc_{dp}_mw,30_min/forecasts/fc_{dp},9365,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_meteologica_gfs_embedded_fc_{dp}_mw,30_min/forecasts/fc_{dp},9367,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_meteologica_normal_embedded_fc_{dp}_mw,30_min/forecasts/fc_{dp},9368,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_meteologica_arpege_embedded_fc_{dp}_mw,30_min/forecasts/fc_{dp},9369,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_wind_elexon_p50_fc_{dp}_mw,30_min/forecasts/fc_{dp},4658,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_solar_meteologica_p10_fc_{dp}_mw,30_min/forecasts/fc_{dp},4009,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_solar_meteologica_p50_fc_{dp}_mw,30_min/forecasts/fc_{dp},4011,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_solar_meteologica_p90_fc_{dp}_mw,30_min/forecasts/fc_{dp},4010,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_solar_meteologica_hres_fc_{dp}_mw,30_min/forecasts/fc_{dp},4493,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_solar_meteologica_ecmwfens_fc_{dp}_mw,30_min/forecasts/fc_{dp},9357,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_solar_meteologica_gfs_fc_{dp}_mw,30_min/forecasts/fc_{dp},9358,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_solar_meteologica_normal_fc_{dp}_mw,30_min/forecasts/fc_{dp},9359,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_demand_elexon_ndf_fc_{dp}_mw,30_min/forecasts/fc_{dp},4641,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_demand_elexon_indem_fc_{dp}_mw,30_min/forecasts/fc_{dp},4518,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_demand_elexon_tdsf_fc_{dp}_mw,30_min/forecasts/fc_{dp},4520,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_demand_meteologica_p10_fc_{dp}_mw,30_min/forecasts/fc_{dp},3994,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_demand_meteologica_p50_fc_{dp}_mw,30_min/forecasts/fc_{dp},3995,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_demand_meteologica_p90_fc_{dp}_mw,30_min/forecasts/fc_{dp},3996,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_demand_meteologica_ecmwfens_fc_{dp}_mw,30_min/forecasts/fc_{dp},9355,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_demand_meteologica_normal_fc_{dp}_mw,30_min/forecasts/fc_{dp},9356,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,not_used,database_query_automation.py,pulled with the superseded vor_forecast_by_auction_v1 into masters-thesis/data; re-pull with vor_forecast_at_cutoff before use
+gb_price_da_catalyst_p50_fc_gbp_mwh,30_min/price_forecasts,4495,vor,vor_price_forecast_da,,da,not_used,database_query_automation.py,"cutoff fixed at 09:30 UTC D-1, not the 10:15 Irish-time decision point"
+gb_price_da_catalyst_p10_fc_gbp_mwh,30_min/price_forecasts,7282,vor,vor_price_forecast_da,,da,not_used,database_query_automation.py,"cutoff fixed at 09:30 UTC D-1, not the 10:15 Irish-time decision point"
+gb_price_da_catalyst_p90_fc_gbp_mwh,30_min/price_forecasts,7289,vor,vor_price_forecast_da,,da,not_used,database_query_automation.py,"cutoff fixed at 09:30 UTC D-1, not the 10:15 Irish-time decision point"
+isem_price_da_p50_fc_eur_mwh,30_min/price_forecasts,12669,vor,vor_price_forecast_da,,da,not_used,database_query_automation.py,"cutoff fixed at 09:30 UTC D-1, not the 10:15 Irish-time decision point"
+isem_price_da_p05_fc_eur_mwh,30_min/price_forecasts,12670,vor,vor_price_forecast_da,,da,not_used,database_query_automation.py,"cutoff fixed at 09:30 UTC D-1, not the 10:15 Irish-time decision point"
+isem_price_da_p95_fc_eur_mwh,30_min/price_forecasts,12671,vor,vor_price_forecast_da,,da,not_used,database_query_automation.py,"cutoff fixed at 09:30 UTC D-1, not the 10:15 Irish-time decision point"
+fr_price_da_det_fc_eur_mwh,30_min/price_forecasts,17274,vor,vor_price_forecast_da,,da,not_used,,never pulled
+isem_snsp_eirgrid_fc_{dp}_pct,30_min/forecasts/fc_{dp},13955,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,only covers Mar 2021 - Jul 2022
+isem_cap_agu_semopx_fc_{dp}_mw,30_min/forecasts/fc_{dp},13312,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,"every version stamped 00:00 the day after delivery, so none exists before any cutoff"
+isem_cap_bess_semopx_fc_{dp}_mw,30_min/forecasts/fc_{dp},13313,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,"every version stamped 00:00 the day after delivery, so none exists before any cutoff"
+isem_cap_biomass_semopx_fc_{dp}_mw,30_min/forecasts/fc_{dp},13314,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,"every version stamped 00:00 the day after delivery, so none exists before any cutoff"
+isem_cap_ccgt_semopx_fc_{dp}_mw,30_min/forecasts/fc_{dp},13315,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,"every version stamped 00:00 the day after delivery, so none exists before any cutoff"
+isem_cap_chp_semopx_fc_{dp}_mw,30_min/forecasts/fc_{dp},13316,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,"every version stamped 00:00 the day after delivery, so none exists before any cutoff"
+isem_cap_coal_semopx_fc_{dp}_mw,30_min/forecasts/fc_{dp},13317,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,"every version stamped 00:00 the day after delivery, so none exists before any cutoff"
+isem_cap_dsu_semopx_fc_{dp}_mw,30_min/forecasts/fc_{dp},13318,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,"every version stamped 00:00 the day after delivery, so none exists before any cutoff"
+isem_cap_distillate_semopx_fc_{dp}_mw,30_min/forecasts/fc_{dp},13319,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,"every version stamped 00:00 the day after delivery, so none exists before any cutoff"
+isem_cap_waste_semopx_fc_{dp}_mw,30_min/forecasts/fc_{dp},13320,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,"every version stamped 00:00 the day after delivery, so none exists before any cutoff"
+isem_cap_hydro_semopx_fc_{dp}_mw,30_min/forecasts/fc_{dp},13321,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,"every version stamped 00:00 the day after delivery, so none exists before any cutoff"
+isem_cap_pumped_semopx_fc_{dp}_mw,30_min/forecasts/fc_{dp},13322,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,"every version stamped 00:00 the day after delivery, so none exists before any cutoff"
+isem_cap_lignite_semopx_fc_{dp}_mw,30_min/forecasts/fc_{dp},13323,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,"every version stamped 00:00 the day after delivery, so none exists before any cutoff"
+isem_cap_ocgt_semopx_fc_{dp}_mw,30_min/forecasts/fc_{dp},13324,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,"every version stamped 00:00 the day after delivery, so none exists before any cutoff"
+isem_cap_oil_semopx_fc_{dp}_mw,30_min/forecasts/fc_{dp},13325,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,"every version stamped 00:00 the day after delivery, so none exists before any cutoff"
+isem_cap_daily_fc,,9685-9702,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,same data as the hourly 14073-14090 family at daily resolution
+isem_greenlink_import_avail_daily_fc,,18343,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,same data as 18344 at daily resolution
+isem_greenlink_export_avail_daily_fc,,18345,vor,vor_forecast_at_cutoff,,da;ida1;ida2;ida3,rejected,,same data as 18346 at daily resolution

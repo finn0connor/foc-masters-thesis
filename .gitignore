@@ -5,4 +5,6 @@ data/
 outputs/
 *.parquet
 notes/.obsidian/workspace*
+# Work SQL and pull scripts. Which dim_id and query built each dataset is
+# committed in config/sources.csv.
 database/

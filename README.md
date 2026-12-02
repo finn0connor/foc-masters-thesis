@@ -30,6 +30,7 @@ foc-masters-thesis/
 │   └── groups.py            # feature groups for sensitivity analysis
 ├── src/
 │   ├── data_prep.py         # raw CSVs -> master.parquet
+│   ├── data_functions.py    # catalog of database pull and format functions
 │   ├── features.py          # master + decision point -> X, y
 │   ├── spikes.py            # spike labels from PIMB-DA spread tails
 │   ├── training.py          # shared train/val/test split and fit loop
@@ -101,7 +102,34 @@ Rules:
 - A newer extract of the same dataset can be added with a date at the end, e.g. `ie_niv_outturn_mwh_2026-12-10.csv`. It is appended, and the newer file wins where periods overlap.
 - The same filename must not appear in two subfolders.
 
-### 3. Building the master table
+### 3. Tracking dim IDs, queries and data functions
+
+Everything needed to rebuild the data from a live database is recorded in three places:
+
+| File | Committed | Holds |
+|---|---|---|
+| `config/sources.csv` | yes | One row per dataset: output folder, dim_id, database, query name, decision points, status (`use`, `not_used`, `rejected`) and notes. The only list of dim_ids |
+| `config/decision_points.py` | yes | Cutoff times, shared by the forecast queries and the model |
+| `database/queries/` | no | The SQL, one module per kind: `vor_actuals`, `vor_forecasts`, `vor_reference`, `vor_diagnostics`, `bm_public`. `__init__.py` registers each query with its database and chunk size |
+| `database/connections.py` | no | One runner per database |
+| `database/pull.py` | no | Pulls any `sources.csv` rows: chunk, retry, resume, write to `individual_csvs/<folder>` |
+| `database/diagnostics.py`, `check_gaps.py`, `unit_availability.py` | no | Coverage and probe checks, gap scan, unit availability build |
+| `database/archive/` | no | The original pull scripts as they ran, plus `database/dim_cheat_sheet.csv` |
+
+`src/data_functions.py` lists the Python functions that turn those datasets into model inputs.
+
+To add a dataset with an existing query, add a row to `config/sources.csv`. To add a new kind of query, write the function in `database/queries/` and register it in `database/queries/__init__.py` first. Then:
+
+```bat
+python -m src.data_sources
+python -m database.pull --dataset <name> --dry-run
+python -m database.pull --dataset <name>
+python -m src.data_functions
+```
+
+`data_sources` checks that every query and dim_id exists, and reads the `dim_id` stored in each raw CSV in thesis-data so any file missing from the registry, or with a different name, is reported. Use `--list` to print the registry with the Vor dim names, `--root <folder>` to check another folder and `--detail` to list `use` datasets not found. Set `model_input=True` in `data_functions.py` on each feed a live deployment would have to keep receiving, and use `--model` to print only those.
+
+### 4. Building the master table
 
 From the repo root:
 
@@ -115,7 +143,7 @@ Add `--no-csv` to write the Parquet file only.
 
 Always run from the repo root with `python -m`, otherwise the `config` imports fail.
 
-### 4. Cleaning rules
+### 5. Cleaning rules
 
 All cleaning happens in `src/data_prep.py`, driven by `config/datasets.py`. The raw CSVs are never edited, so the master table can always be rebuilt.
 
@@ -147,7 +175,7 @@ Known source issues:
 - PIMB and NIV share 299 missing periods (71 gaps, longest 29 periods on 11-12 May 2026).
 - Exact-zero PIMB values (~4%) are genuine: they occur when the system is long and increase each year with wind.
 
-### 5. Modelling
+### 6. Modelling
 
 Each model has its own notebook in `notebooks/`, with the model itself defined in `src/models/`. Every notebook follows the same sections:
 
@@ -160,7 +188,7 @@ Each model has its own notebook in `notebooks/`, with the model itself defined i
 
 All models share the same data split, metrics and sensitivity analysis, so the only thing that changes between notebooks is the model. `07_model_comparison.ipynb` loads the saved results and compares them.
 
-### 6. End of a session
+### 7. End of a session
 
 ```bat
 git add .
