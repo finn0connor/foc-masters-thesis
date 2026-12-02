@@ -91,6 +91,10 @@ DATASETS = {
     "gb_gas_nbp_da_act_p_therm": {"ffill_limit": 191},
     "gb_gas_nbp_wa_act_p_therm": {"ffill_limit": 335},
 
+    # EU carbon (ICE EUA futures settlement, dim 18185). One value per day including
+    # weekends (Vor repeats the last settlement), so like FX: hold the day.
+    "eu_carbon_eua_fut_settle_p_t": {"ffill_limit": 47},
+
     # ---------------------------------------------------- generation and demand
     # Solar: night-time readings of -1 to -5 MW and a bad block of -167 MW (22 Jul 2026).
     "isem_solar_act_mw": {"clip_min": 0},

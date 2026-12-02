@@ -15,6 +15,7 @@ fr_price_da_act_eur_mwh,30_min/prices,261,vor,vor_actual_all,,,not_used,,never p
 gb_gas_nbp_da_act_p_therm,30_min/prices,4693,vor,vor_actual_all,,,use,database_query_automation.py,
 gb_gas_nbp_wa_act_p_therm,30_min/prices,7442,vor,vor_actual_all,,,use,database_query_automation.py,one 14-day gap in June 2022
 fx_gbp_eur_act_rate,30_min/prices,,bm_public,bm_fx,,,use,database_query_automation.py,
+eu_carbon_eua_fut_settle_p_t,30_min/prices,18185,vor,vor_actual_asof,lag_days=2,,not_used,database/pull.py,"ICE EUA futures settlement price (EUR/t). Daily despite the Monthly label: one row per day, each settlement re-stamped on the following days. Monday's settlement is also written onto the Sunday before, so vor_actual_latest leaks it; vor_actual_asof with lag_days=2 avoids that. Not pulled yet"
 isem_wind_act_mw,30_min/generation and demand,9169,vor,vor_actual_latest,,,use,not kept,"15 min. Extract has one version per period, so either actuals query gives the same rows"
 isem_demand_act_mw,30_min/generation and demand,9168,vor,vor_actual_latest,,,use,not kept,"15 min. Extract has one version per period, so either actuals query gives the same rows"
 isem_solar_act_mw,30_min/generation and demand,18372,vor,vor_actual_latest,,,use,not kept,"15 min, from 20 May 2025. Extract has one version per period, so either actuals query gives the same rows"
